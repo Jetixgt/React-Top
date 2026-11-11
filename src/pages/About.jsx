@@ -1,13 +1,11 @@
+
 function About() {
-  return (
-    <section className="page info-panel">
-      <h1>О проекте</h1>
-      <p>
-        Учебная социальная сеть на React. Публикуйте записи в профиле,
-        просматривайте общую ленту и выбирайте оформление в настройках.
-      </p>
-    </section>
-  )
+    return (
+        <section className="page">
+            <h1>О проекте</h1>
+            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eos, accusamus.</p>
+        </section>
+    );
 }
 
-export default About
+export default About;

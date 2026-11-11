@@ -1,19 +1,554 @@
-:root {
-  font-family: Arial, Helvetica, sans-serif;
-  font-synthesis: none;
+/* ===== ПЕРЕМЕННЫЕ ТЕМЫ ===== */
+.app.theme-light {
+  --bg: #f4f2fb;
+  --surface: #ffffff;
+  --surface-2: #f0edf9;
+  --text: #1d1b26;
+  --muted: #6e6a80;
+  --border: #e4e0f0;
+  --accent: #6c4cf1;
+  --accent-hover: #5a3bdb;
+  --accent-soft: #ece7ff;
+  --danger: #e5484d;
+  --danger-soft: #fdecec;
+  --shadow: 0 8px 24px rgba(40, 24, 110, 0.08);
 }
 
+.app.theme-dark {
+  --bg: #121118;
+  --surface: #1c1a25;
+  --surface-2: #26232f;
+  --text: #ece9f6;
+  --muted: #9b96ad;
+  --border: #2f2b3b;
+  --accent: #8b6fff;
+  --accent-hover: #a08aff;
+  --accent-soft: #2c2547;
+  --danger: #ff6b6f;
+  --danger-soft: #3a1f24;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== ОБЩИЕ СТИЛИ ===== */
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 button,
 input,
-textarea,
-select {
+textarea {
   font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 20px;
+}
+
+/* ===== HEADER ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.header-top {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px 20px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), #e0569b);
+  color: #fff;
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.logo h1 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+
+.logo p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.theme-toggle {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+}
+
+.navigation {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 8px 20px 14px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+}
+
+.nav-link {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: 10px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-link:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.nav-link.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ===== MAIN ===== */
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+.page,
+.settings-page,
+.weather,
+.currency {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.page p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ===== КНОПКИ ===== */
+.post-form button[type="submit"],
+.weather-form button,
+.avatar-controls button {
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  padding: 11px 20px;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.post-form button[type="submit"]:hover,
+.weather-form button:hover,
+.avatar-controls button:hover {
+  background: var(--accent-hover);
+}
+
+.weather-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.delete-button {
+  border: none;
+  border-radius: 10px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  padding: 9px 16px;
+  font-weight: 600;
+  margin-top: 14px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.delete-button:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* ===== ПОЛЯ ВВОДА ===== */
+.post-form input,
+.post-form textarea,
+.weather-form input,
+.settings-field input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.post-form input:focus,
+.post-form textarea:focus,
+.weather-form input:focus,
+.settings-field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.form-error {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* ===== PROFILE ===== */
+.profile-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 28px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--accent), #e0569b);
+}
+
+.profile-avatar,
+.avatar-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-placeholder {
+  color: #fff;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.profile-info h2 {
+  margin: 0 0 4px;
+}
+
+.profile-info p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.profile-description {
+  width: 100%;
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.feed > h2 {
+  margin: 0 0 6px;
+}
+
+.feed > p {
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+.post-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  margin-bottom: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.post-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.post-form button[type="submit"] {
+  align-self: flex-end;
+}
+
+.post-form .delete-button {
+  align-self: flex-end;
+  margin-top: 0;
+}
+
+/* ===== POST ===== */
+.post {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+
+.post:hover {
+  transform: translateY(-2px);
+}
+
+.post h2 {
+  margin: 0 0 12px;
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.post-text {
+  margin: 0 0 12px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.post-author {
+  margin: 0;
+  font-size: 14px;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ===== ACTIONS ===== */
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.actions button {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 15px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.actions button:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.actions button:active {
+  transform: translateY(0);
+}
+
+/* ===== SETTINGS ===== */
+.settings-avatar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 24px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-avatar > .avatar-preview,
+.settings-avatar > .avatar-placeholder {
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.settings-avatar > .avatar-placeholder {
+  display: grid;
+  place-items: center;
+  font-size: 38px;
+  background: linear-gradient(135deg, var(--accent), #e0569b);
+}
+
+.avatar-controls h2 {
+  margin: 0 0 10px;
+}
+
+.avatar-controls p {
+  margin: 8px 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.settings-field label {
+  font-weight: 600;
+}
+
+/* ===== ПОГОДА ===== */
+.weather h2,
+.currency h2 {
+  margin-top: 0;
+}
+
+.weather-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.weather-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+.weather-details {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+}
+
+.weather-details h3 {
+  margin: 0 0 8px;
+  color: var(--accent);
+}
+
+.weather-details p {
+  margin: 4px 0;
+}
+
+/* ===== КУРС ВАЛЮТ ===== */
+.currency > p {
+  color: var(--muted);
+}
+
+.currency-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.currency-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.currency-item h3 {
+  margin: 0 0 4px;
+  color: var(--accent);
+}
+
+.currency-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.currency-item > div:last-child {
+  text-align: right;
+}
+
+.currency-item strong {
+  font-size: 20px;
+}
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 600px) {
+  main {
+    padding: 20px 16px 40px;
+  }
+
+  .page,
+  .settings-page,
+  .weather,
+  .currency {
+    padding: 20px;
+  }
+
+  .settings-avatar {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .weather-form {
+    flex-direction: column;
+  }
+}
+
+/* ===== 404 ===== */
+.info-panel a {
+  color: var(--accent);
+  font-weight: 600;
 }

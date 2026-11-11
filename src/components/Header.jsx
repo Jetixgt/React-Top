@@ -1,18 +1,46 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink } from "react-router-dom";
+import { useTheme } from "../context/ThemeContext";
+
+const links = [
+    { to: "/", label: "Главная" },
+    { to: "/profile", label: "Профиль" },
+    { to: "/settings", label: "Настройки" },
+    { to: "/about", label: "О проекте" },
+    { to: "/weather", label: "Погода" },
+    { to: "/currency", label: "Курс валют" },
+];
 
 function Header() {
-  return (
-    <header className="header">
-      <h1>SOCIAL NETWORK</h1>
-      <p>for communication</p>
-      <nav className="navigation" aria-label="Основная навигация">
-        <NavLink className="nav-link" to="/">Главная</NavLink>
-        <NavLink className="nav-link" to="/profile">Моя страница</NavLink>
-        <NavLink className="nav-link" to="/settings">Настройки</NavLink>
-        <NavLink className="nav-link" to="/about">О проекте</NavLink>
-      </nav>
-    </header>
-  )
+    const { theme, toggleTheme } = useTheme();
+
+    return (
+        <header className="header">
+            <div className="header-top">
+                <div className="logo">
+                    <span className="logo-mark">S</span>
+                    <div>
+                        <h1>SOCIAL NETWORK</h1>
+                        <p>for communicate</p>
+                    </div>
+                </div>
+                <button className="theme-toggle" onClick={toggleTheme}>
+                    {theme === "light" ? "🌙 Тёмная" : "☀️ Светлая"}
+                </button>
+            </div>
+            <nav className="navigation">
+                {links.map((link) => (
+                    <NavLink
+                        key={link.to}
+                        to={link.to}
+                        end
+                        className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}
+                    >
+                        {link.label}
+                    </NavLink>
+                ))}
+            </nav>
+        </header>
+    )
 }
 
-export default Header
+export default Header;
