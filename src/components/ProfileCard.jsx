@@ -2,10 +2,12 @@
 // import Post from "./Post";
 // import avatar from "../assets/r.png"
 // import { useUser } from "../context/UserContext";
+import { useAuth } from "../context/AuthContext";
 import useUserProfile from "../hooks/useUserProfile";
 
 function ProfileCard() {
 
+  const { currentUser } = useAuth();
   const { userName, avatar } = useUserProfile();
   return (
     <section className="profile-card">
@@ -26,7 +28,7 @@ function ProfileCard() {
         </div>
         <div className="profile-info">
           <h2>{userName}</h2>
-          <p>@nickname</p>
+          <p>{currentUser.email}</p>
         </div>
         <p className="profile-description">айти препод в колледже TOP</p>
       </div>

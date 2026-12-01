@@ -1,6 +1,7 @@
 import { useState } from "react";
 import ProfileCard from "../components/ProfileCard";
 import Post from "../components/Post";
+import { useAuth } from "../context/AuthContext";
 import { usePosts } from "../context/PostsContext";
 import { useUser } from "../context/UserContext";
 
@@ -32,7 +33,9 @@ function Profile() {
   // });
 
   const { userName } = useUser();
+  const { currentUser } = useAuth();
   const { posts, setPosts } = usePosts();
+  const myPosts = posts.filter((post) => post.authorId === currentUser.id);
   const [title, setTitle] = useState("");
   const [text, setText] = useState("");
   const [error, setError] = useState("");
@@ -57,7 +60,8 @@ function Profile() {
       id: Date.now(),
       title: title,
       text: text,
-      author: userName,
+      author: userName.trim() || "Без имени",
+      authorId: currentUser.id,
     };
 
     setPosts([...posts, newPost]);
@@ -70,7 +74,7 @@ function Profile() {
     setPosts(posts.filter((post) => post.id != id));
   }
   function clearPosts() {
-    setPosts([]);
+    setPosts(posts.filter((post) => post.authorId !== currentUser.id));
   }
 
   return (
@@ -79,7 +83,7 @@ function Profile() {
       <ProfileCard />
       <div className="feed">
         <h2>Мои публикации</h2>
-        <p>Всего публикаций: {posts.length}</p>
+        <p>Всего публикаций: {myPosts.length}</p>
 
         <form className="post-form" onSubmit={addPost}>
           {error && (
@@ -106,8 +110,8 @@ function Profile() {
 
       {/* Создать функцию и кнопку для удаления всех постов в своем профиле */}
 
-        {posts.length > 0 ? (
-          posts.map((post) => (
+        {myPosts.length > 0 ? (
+          myPosts.map((post) => (
             <Post
               key={post.id}
               author={post.author}

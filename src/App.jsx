@@ -5,6 +5,7 @@ import { useTheme } from "./context/ThemeContext";
 
 import "./index.css";
 import Header from "./components/Header";
+import { GuestRoute, ProtectedRoute } from "./components/RouteGuards";
 import Home from "./pages/Home";
 import Profile from "./pages/Profile";
 import Settings from "./pages/Settings";
@@ -12,6 +13,8 @@ import About from "./pages/About";
 import WeatherPage from "./pages/WeatherPage";
 import CurrencyPage from "./pages/CurrencyPage";
 import NotFound from "./pages/NotFound";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 function App() {
 const { theme } = useTheme();
@@ -24,8 +27,14 @@ const { theme } = useTheme();
           <PostsProvider>
             <Routes>
               <Route path="/" element={<Home />} />
-              <Route path="/profile" element={<Profile />} />
-              <Route path="/settings" element={<Settings />} />
+              <Route element={<ProtectedRoute />}>
+                <Route path="/profile" element={<Profile />} />
+                <Route path="/settings" element={<Settings />} />
+              </Route>
+              <Route element={<GuestRoute />}>
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+              </Route>
               <Route path="/about" element={<About />} />
               <Route path="/weather" element={<WeatherPage />} />
               <Route path="/currency" element={<CurrencyPage />} />

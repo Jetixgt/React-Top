@@ -1,36 +1,21 @@
-import {
-    createContext,
-    useContext,
-    useEffect,
-    useState
-} from "react";
+import { createContext, useContext } from "react";
+import { useAuth } from "./AuthContext";
 
 const UserContext = createContext(null);
 
+// Имя и аватар хранятся в аккаунте вошедшего пользователя
 export function UserProvider({ children }) {
-    const [userName, setUserName] = useState(() => {
-        return localStorage.getItem("userName") || "Виктор";
-    });
+    const { currentUser, updateCurrentUser } = useAuth();
+    const userName = currentUser?.name ?? "";
+    const avatar = currentUser?.avatar ?? "";
 
-    const [avatar, setAvatar] = useState(() => {
-        return localStorage.getItem("avatar") || "";
-    });
+    function setUserName(name) {
+        updateCurrentUser({ name });
+    }
 
-    useEffect(() => {
-        localStorage.setItem("userName", userName);
-    }, [userName]);
-
-    useEffect(() => {
-        try {
-            if (avatar) {
-                localStorage.setItem("avatar", avatar);
-            } else {
-                localStorage.removeItem("avatar");
-            }
-        } catch (error) {
-            console.error("Не удалось сохранить аватарку:", error);
-        }
-    }, [avatar]);
+    function setAvatar(newAvatar) {
+        updateCurrentUser({ avatar: newAvatar || "" });
+    }
 
     return (
         <UserContext.Provider
