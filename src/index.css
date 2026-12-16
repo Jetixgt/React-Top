@@ -2055,10 +2055,6 @@ button.topic:not(.is-active):hover {
   gap: 10px;
 }
 
-.capsule-actions .delete-button {
-  margin-top: 0;
-}
-
 /* ===== О ПРОЕКТЕ И 404 ===== */
 .about-list {
   margin: 0 0 16px;

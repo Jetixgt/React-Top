@@ -23,10 +23,6 @@ export function timeAgo(timestamp, now = Date.now()) {
   return new Date(timestamp).toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
 }
 
-export function likesText(n) {
-  return `${n} ${plural(n, "отметка", "отметки", "отметок")}`;
-}
-
 // расписание звонков колледжа: начало и конец каждой пары
 export const BELLS = [
   ["09:00", "10:30"],
