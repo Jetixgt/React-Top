@@ -1,9 +1,12 @@
 /* ===== ПЕРЕМЕННЫЕ ТЕМЫ ===== */
 /* Идея оформления: коробка с игрушками. Пластиковые цвета,
-   толстая обводка цвета чернил и жёсткие тени без размытия. */
+   толстая обводка цвета чернил и жёсткие тени без размытия.
+   Заголовки написаны маркером, как подписи на коробке (Shantell Sans),
+   у главных заголовков буквы подпрыгивают — это и есть «движ».
+   Текст — тёплый гуманистический Ysabeau Infant. */
 .app {
-  --font-display: "Unbounded Variable", "Golos Text Variable", "Segoe UI", sans-serif;
-  --font-body: "Golos Text Variable", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Shantell Sans Variable", "Ysabeau Infant Variable", "Segoe UI", sans-serif;
+  --font-body: "Ysabeau Infant Variable", "Segoe UI", Roboto, Arial, sans-serif;
   --on-color: #1b1340;
 }
 
@@ -68,7 +71,7 @@
 
 body {
   margin: 0;
-  font-family: "Golos Text Variable", "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: "Ysabeau Infant Variable", "Segoe UI", Roboto, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -91,7 +94,10 @@ button {
   color: var(--text);
   font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.5;
+  /* у Ysabeau низкие строчные буквы: подгоняем их высоту к обычной,
+     иначе весь мелкий текст выглядит на размер меньше */
+  font-size-adjust: 0.47;
+  line-height: 1.55;
   transition: background-color 0.3s, color 0.3s;
 }
 
@@ -99,14 +105,15 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
+  font-size-adjust: none;
   line-height: 1.2;
 }
 
 h1 {
   margin: 0 0 20px;
-  font-size: clamp(28px, 5vw, 40px);
+  font-size: clamp(30px, 5vw, 44px);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  font-variation-settings: "BNCE" 100;
 }
 
 h2 {
@@ -185,8 +192,9 @@ h3 {
   background: var(--yellow);
   color: var(--on-color);
   font-family: var(--font-display);
+  font-size-adjust: none;
   font-size: 22px;
-  font-weight: 900;
+  font-weight: 800;
   box-shadow: 3px 3px 0 var(--shadow-ink);
   transform: rotate(-7deg);
   transition: transform 0.2s;
@@ -204,10 +212,12 @@ h3 {
 
 .logo-name {
   font-family: var(--font-display);
+  font-size-adjust: none;
   font-size: 26px;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
+  font-variation-settings: "BNCE" 100;
   color: var(--text);
 }
 
@@ -357,6 +367,7 @@ main:has(.home) {
   background: var(--yellow);
   color: var(--on-color);
   font-family: var(--font-display);
+  font-size-adjust: none;
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
@@ -595,8 +606,11 @@ main:has(.home) {
   gap: 6px;
 }
 
+/* цифры маркерного шрифта одной ширины, счётчик не дёргается при наборе */
 .counter {
   color: var(--muted);
+  font-family: var(--font-display);
+  font-size-adjust: none;
   font-size: 14px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -673,6 +687,7 @@ button.topic:not(.is-active):hover {
   background: var(--mint);
   color: var(--on-color);
   font-family: var(--font-display);
+  font-size-adjust: none;
   font-size: 16px;
   font-weight: 800;
 }
@@ -813,6 +828,7 @@ button.topic:not(.is-active):hover {
 .topic-row b {
   margin-left: auto;
   font-family: var(--font-display);
+  font-size-adjust: none;
   font-size: 13px;
 }
 
@@ -905,10 +921,11 @@ button.topic:not(.is-active):hover {
 .bell-time {
   margin: 12px 0 0;
   font-family: var(--font-display);
+  font-size-adjust: none;
   font-size: 44px;
   font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1003,6 +1020,7 @@ button.topic:not(.is-active):hover {
 
 .game-promo-record strong {
   font-family: var(--font-display);
+  font-size-adjust: none;
 }
 
 .game-promo-toys {
@@ -1081,6 +1099,7 @@ button.topic:not(.is-active):hover {
   place-items: center;
   color: var(--on-blue);
   font-family: var(--font-display);
+  font-size-adjust: none;
   font-size: 36px;
   font-weight: 800;
 }
@@ -1130,6 +1149,7 @@ button.topic:not(.is-active):hover {
 .profile-stats dd {
   margin: 0;
   font-family: var(--font-display);
+  font-size-adjust: none;
   font-size: 22px;
   font-weight: 800;
   line-height: 1.2;
@@ -1299,6 +1319,7 @@ button.topic:not(.is-active):hover {
 
 .currency-item strong {
   font-family: var(--font-display);
+  font-size-adjust: none;
   font-size: 20px;
   font-variant-numeric: tabular-nums;
 }
@@ -1359,6 +1380,7 @@ button.topic:not(.is-active):hover {
 
 .hud-item strong {
   font-family: var(--font-display);
+  font-size-adjust: none;
   font-size: 20px;
   font-weight: 800;
   line-height: 1.25;
@@ -1460,8 +1482,9 @@ button.topic:not(.is-active):hover {
 .game-result strong {
   display: block;
   font-family: var(--font-display);
+  font-size-adjust: none;
   font-size: 48px;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.05;
   font-variant-numeric: tabular-nums;
 }
@@ -1552,6 +1575,7 @@ button.topic:not(.is-active):hover {
   border-radius: 50%;
   background: var(--surface);
   font-family: var(--font-display);
+  font-size-adjust: none;
   font-size: 12px;
   font-weight: 800;
 }
@@ -1577,6 +1601,7 @@ button.topic:not(.is-active):hover {
 
 .leaderboard strong {
   font-family: var(--font-display);
+  font-size-adjust: none;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1751,6 +1776,7 @@ button.topic:not(.is-active):hover {
   background: var(--surface);
   color: var(--text);
   font-family: var(--font-display);
+  font-size-adjust: none;
   font-size: 11px;
   font-weight: 700;
   line-height: 1.5;
@@ -1775,6 +1801,7 @@ button.topic:not(.is-active):hover {
   background: #ffffff;
   color: var(--on-color);
   font-family: var(--font-display);
+  font-size-adjust: none;
   font-size: 14px;
   font-weight: 800;
   white-space: nowrap;

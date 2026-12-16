@@ -9,7 +9,7 @@ const BOX = { width: 108, height: 48, bottom: 20 };
 const ITEM_SIZE = 42;
 const BOX_SPEED = 640;
 const EMOJI_FONT = '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
-const TEXT_FONT = '"Unbounded Variable", "Golos Text Variable", sans-serif';
+const TEXT_FONT = '"Shantell Sans Variable", "Ysabeau Infant Variable", sans-serif';
 
 function random(min, max) {
   return min + Math.random() * (max - min);

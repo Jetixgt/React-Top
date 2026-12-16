@@ -4,8 +4,8 @@ import { BrowserRouter } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import { ThemeProvider } from "./context/ThemeContext.jsx";
 
-import "@fontsource-variable/unbounded";
-import "@fontsource-variable/golos-text";
+import "@fontsource-variable/shantell-sans/bnce.css";
+import "@fontsource-variable/ysabeau-infant";
 import "./index.css";
 import App from "./App.jsx";
 
