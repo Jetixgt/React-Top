@@ -321,7 +321,6 @@ main:has(.home) {
 .post,
 .composer,
 .side-card,
-.capsule-form,
 .game-panel,
 .game-card {
   background: var(--surface);
@@ -438,9 +437,7 @@ main:has(.home) {
 .weather-form input,
 .settings-field input,
 .settings-field textarea,
-.auth-form input,
-.capsule-form textarea,
-.capsule-date {
+.auth-form input {
   width: 100%;
   padding: 12px 14px;
   border: 2px solid var(--ink);
@@ -458,19 +455,13 @@ main:has(.home) {
 .weather-form input:focus,
 .settings-field input:focus,
 .settings-field textarea:focus,
-.auth-form input:focus,
-.capsule-form textarea:focus,
-.capsule-date:focus {
+.auth-form input:focus {
   box-shadow: 4px 4px 0 var(--blue);
 }
 
 .app ::placeholder {
   color: var(--muted);
   opacity: 1;
-}
-
-.theme-dark .capsule-date {
-  color-scheme: dark;
 }
 
 .form-error {
@@ -1816,245 +1807,6 @@ button.topic:not(.is-active):hover {
   border-radius: 19px;
 }
 
-/* ===== КАПСУЛА ВРЕМЕНИ ===== */
-.capsule-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 40px;
-  padding: 24px;
-}
-
-.capsule-form h2 {
-  margin: 0 0 6px;
-}
-
-.capsule-form label[for] {
-  font-weight: 700;
-}
-
-.capsule-form textarea {
-  min-height: 130px;
-  resize: vertical;
-}
-
-.char-count {
-  align-self: flex-end;
-  margin: -4px 0 0;
-  font-size: 13px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.capsule-when {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-  margin: 4px 0 0;
-  padding: 0;
-  border: 0;
-}
-
-.capsule-when legend {
-  margin-bottom: 10px;
-  padding: 0;
-  font-weight: 700;
-}
-
-.chip-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.chip {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  padding: 7px 14px;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: box-shadow 0.12s;
-}
-
-.chip input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.chip:hover {
-  box-shadow: 2px 2px 0 var(--shadow-ink);
-}
-
-.chip.selected {
-  background: var(--lilac);
-  color: var(--on-color);
-  box-shadow: 2px 2px 0 var(--shadow-ink);
-}
-
-.chip:has(input:focus-visible) {
-  outline: 3px solid var(--blue);
-  outline-offset: 2px;
-}
-
-.capsule-date {
-  max-width: 280px;
-}
-
-.capsule-preview {
-  margin: 0;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.capsule-form .button-primary {
-  align-self: flex-start;
-  margin-top: 8px;
-}
-
-.capsule-list-section > h2 {
-  margin: 0 0 16px;
-  font-size: 24px;
-}
-
-.capsule-list {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.capsule {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 18px 20px;
-  overflow: hidden;
-  border: 3px solid var(--ink);
-  border-radius: 18px;
-  background: var(--surface);
-  box-shadow: 5px 5px 0 var(--shadow-ink);
-}
-
-/* Нераспечатанное письмо: край как у авиаконверта */
-.capsule-sealed,
-.capsule-ready {
-  padding-left: 36px;
-}
-
-.capsule-sealed::before,
-.capsule-ready::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 16px;
-  border-right: 2px solid var(--ink);
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--red) 0 8px,
-    #ffffff 8px 16px,
-    var(--blue) 16px 24px,
-    #ffffff 24px 32px
-  );
-}
-
-.capsule-ready {
-  background: var(--mint);
-  color: var(--on-color);
-}
-
-.capsule-icon {
-  width: 52px;
-  height: 52px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border: 2px solid var(--ink);
-  border-radius: 14px;
-  background: var(--surface-2);
-  font-size: 26px;
-}
-
-.capsule-ready .capsule-icon {
-  background: #ffffff;
-}
-
-.capsule-body {
-  flex: 1;
-  min-width: 0;
-}
-
-.capsule-body h3 {
-  margin: 0 0 4px;
-}
-
-.capsule-body p {
-  margin: 0;
-  color: var(--muted);
-}
-
-.capsule-ready .capsule-body p {
-  color: var(--on-color);
-}
-
-.capsule-body .capsule-timer {
-  margin-top: 8px;
-  color: var(--text);
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.capsule-body .capsule-text {
-  margin-bottom: 10px;
-  color: var(--text);
-  font-size: 18px;
-  line-height: 1.6;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.capsule-meta {
-  font-size: 14px;
-}
-
-.capsule.is-new .capsule-body {
-  animation: unfold 0.45s ease-out;
-  transform-origin: top;
-}
-
-@keyframes unfold {
-  from {
-    opacity: 0;
-    transform: translateY(-8px) scaleY(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.capsule-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
-}
-
 /* ===== О ПРОЕКТЕ И 404 ===== */
 .about-list {
   margin: 0 0 16px;
@@ -2209,16 +1961,6 @@ button.topic:not(.is-active):hover {
 
   .mole-popup {
     font-size: 12px;
-  }
-
-  .capsule {
-    flex-wrap: wrap;
-  }
-
-  .capsule-actions {
-    flex-direction: row;
-    justify-content: flex-end;
-    width: 100%;
   }
 }
 

@@ -14,7 +14,6 @@ import WeatherPage from "./pages/WeatherPage";
 import CurrencyPage from "./pages/CurrencyPage";
 import GamePage from "./pages/GamePage";
 import MolePage from "./pages/MolePage";
-import CapsulePage from "./pages/CapsulePage";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -33,7 +32,6 @@ const { theme } = useTheme();
               <Route element={<ProtectedRoute />}>
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/settings" element={<Settings />} />
-                <Route path="/capsule" element={<CapsulePage />} />
               </Route>
               <Route element={<GuestRoute />}>
                 <Route path="/login" element={<Login />} />

@@ -5,7 +5,6 @@ import { useTheme } from "../context/ThemeContext";
 const links = [
     { to: "/", label: "Лента" },
     { to: "/game", label: "Игры", end: false },
-    { to: "/capsule", label: "Капсула", authOnly: true },
     { to: "/profile", label: "Профиль", authOnly: true },
     { to: "/settings", label: "Настройки", authOnly: true },
     { to: "/about", label: "О проекте" },
