@@ -3,7 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
 
 const links = [
-    { to: "/", label: "Главная" },
+    { to: "/", label: "Лента" },
     { to: "/game", label: "Игры", end: false },
     { to: "/capsule", label: "Капсула", authOnly: true },
     { to: "/profile", label: "Профиль", authOnly: true },

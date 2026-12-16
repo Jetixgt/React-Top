@@ -1,7 +1,11 @@
 import { useRef, useState } from "react";
 import useUserProfile from "../hooks/useUserProfile";
+import { useAuth } from "../context/AuthContext";
+
+const BIO_LIMIT = 160;
 
 function Settings() {
+    const { currentUser, updateCurrentUser } = useAuth();
     const {
         userName,
         updateName,
@@ -103,6 +107,19 @@ function Settings() {
                         updateName(event.target.value)
                     }
                 />
+            </div>
+
+            <div className="settings-field">
+                <label htmlFor="userBio">О себе</label>
+                <textarea
+                    id="userBio"
+                    rows={3}
+                    maxLength={BIO_LIMIT}
+                    placeholder="Например: 3 курс, люблю фронтенд и настолки"
+                    value={currentUser.bio}
+                    onChange={(event) => updateCurrentUser({ bio: event.target.value })}
+                />
+                <p className="field-hint">{BIO_LIMIT - currentUser.bio.length} символов осталось, сохраняется сразу</p>
             </div>
         </section>
     );

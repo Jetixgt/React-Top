@@ -1,90 +1,140 @@
-// npm install react-router-dom
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import BellWidget from "../components/BellWidget";
 import { Mole } from "../components/MoleSprites";
 import Post from "../components/Post";
+import PostComposer from "../components/PostComposer";
+import { useAuth } from "../context/AuthContext";
 import { usePosts } from "../context/PostsContext";
+import { TOPICS } from "../utils/feed";
 import { SCORE_KEYS, getLeaderboard, readBestScores } from "../utils/gameScores";
+
+const sorts = {
+  new: (a, b) => b.createdAt - a.createdAt,
+  popular: (a, b) => b.likedBy.length - a.likedBy.length || b.createdAt - a.createdAt,
+};
 
 const PROMO_GAMES = [
   { to: "/game", title: "Поймай игрушку", scoreKey: SCORE_KEYS.toys },
   { to: "/game/mole", title: "Ударь крота", scoreKey: SCORE_KEYS.mole },
 ];
 
-function Home() {
-  // const posts = [
-  //   {
-  //     id: 1,
-  //     title: "Полезные новшества ECMAScript 2026",
-  //     text: "JavaScript получает новый стандарт языка каждый год. Некоторые редакции представляют синтаксис, который меняет то, как программы пишутся или как они выполняются. Версия ECMAScript 2026 (ES17) представила набор полезных возможностей, которые мы рассмотрим в этой статье. Эти возможности добавляют API для задач, которые сейчас решаются с помощью небольших утилит, повторяющихся проверок или обходных путей, подверженных ошибкам.",
-  //     author: "Viktor",
-  //   },
-  //   {
-  //     id: 2,
-  //     title:
-  //       "Это больше не ХИ‑ХИ: как использовать ИИ — и не разучиться думать",
-  //     text: "«Ну понятно, до нормального результата ещё года два». Так можно было сказать про нейронки… примерно полгода назад. И вот мы здесь. ИИ уже делает кучу вещей сильно быстрее и проще. И вот здесь начинается самое дискуссионное. Потому что вместе с рабочей задачей есть риск передать искусственному интеллекту и кое‑что важное: поиск и анализ информации, который влияет на развитие собственного интеллекта. ",
-  //     author: "Viktor",
-  //   },
-  //   {
-  //     id: 3,
-  //     title: "Зря вы не используете эти HTML-элементы",
-  //     text: "Я говорю о семантической вёрстке уже десять лет. Только как-то так получилось, что в последнее время я ничего не писал на эту тему. Надо исправляться!<br> В современных веб-интерфейсах я часто встречаю определённый набор семантических элементов. Это header, main, nav, footer. Даже элемент button встречается. Реже, чем другие, но всё же есть. Не будем на этом останавливаться! Сегодня мы с вами рассмотрим ещё несколько элементов, которые почему-то редко используются. Хотя с ними ваша вёрстка станет ещё более семантичной, а значит, и интерфейсы станут ещё лучше.",
-  //     author: "Viktor",
-  //   },
-  // ];
+// Приглашение в мини-игры с рекордом каждой игры
+function GamesPromo() {
+  return (
+    <section className="game-promo">
+      <div className="game-promo-toys" aria-hidden="true">
+        <span>🧸</span>
+        <span>🎈</span>
+        <span><Mole /></span>
+        <span>🔨</span>
+      </div>
+      <h2>Мини-игры</h2>
+      <p>Лови падающие игрушки или бей кротов, пока не кончилось время.</p>
+      <ul className="game-promo-list">
+        {PROMO_GAMES.map((game) => {
+          const [leader] = getLeaderboard(readBestScores(game.scoreKey), 1);
+          return (
+            <li key={game.to}>
+              <Link to={game.to} className="button-primary">{game.title}</Link>
+              {leader && (
+                <span className="game-promo-record">
+                  Рекорд <strong>{leader.score}</strong>, {leader.name}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
 
+function Home() {
   const { posts } = usePosts();
+  const { currentUser } = useAuth();
+  const [search, setSearch] = useState("");
+  const [topic, setTopic] = useState("Все");
+  const [sort, setSort] = useState("new");
+
+  const query = search.trim().toLowerCase();
+  const visible = posts
+    .filter((post) => topic === "Все" || post.topic === topic)
+    .filter((post) =>
+      !query ||
+      post.title.toLowerCase().includes(query) ||
+      post.text.toLowerCase().includes(query) ||
+      post.author.toLowerCase().includes(query)
+    )
+    .sort(sorts[sort]);
 
   return (
-    <section>
-      <h1>Главная</h1>
+    <div className="home">
+      <h1 className="home-title">Лента</h1>
 
-      <aside className="game-promo">
-        <div className="game-promo-text">
-          <h2>Мини-игры</h2>
-          <p>Лови падающие игрушки коробкой или бей кротов, пока не кончилось время.</p>
-          <ul className="game-promo-list">
-            {PROMO_GAMES.map((game) => {
-              const [leader] = getLeaderboard(readBestScores(game.scoreKey), 1);
+      <section className="feed" aria-label="Посты">
+        {currentUser ? (
+          <PostComposer />
+        ) : (
+          <p className="guest-note">
+            <Link to="/login">Войди</Link> или <Link to="/register">зарегистрируйся</Link>, чтобы писать посты и ставить отметки.
+          </p>
+        )}
+
+        <div className="feed-tools">
+          <input
+            type="search"
+            className="feed-search"
+            aria-label="Поиск по ленте"
+            placeholder="Поиск по постам и авторам"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+          <div className="segmented" role="group" aria-label="Сортировка">
+            <button type="button" className={sort === "new" ? "is-active" : ""} onClick={() => setSort("new")}>
+              Новые
+            </button>
+            <button type="button" className={sort === "popular" ? "is-active" : ""} onClick={() => setSort("popular")}>
+              Популярные
+            </button>
+          </div>
+        </div>
+
+        {visible.length > 0 ? (
+          visible.map((post) => <Post key={post.id} post={post} />)
+        ) : (
+          <p className="empty">
+            {query ? `По запросу «${search.trim()}» постов нет.` : "В этой теме пока пусто. Напиши первый пост."}
+          </p>
+        )}
+      </section>
+
+      <aside className="side">
+        <BellWidget />
+        <section className="side-card topics-card">
+          <h2>Темы</h2>
+          <div className="topic-filter">
+            {["Все", ...TOPICS].map((item) => {
+              const count = item === "Все" ? posts.length : posts.filter((post) => post.topic === item).length;
               return (
-                <li key={game.to}>
-                  <Link to={game.to} className="button-primary">{game.title}</Link>
-                  {leader && (
-                    <span className="game-promo-record">
-                      Рекорд <strong>{leader.score}</strong>, {leader.name}
-                    </span>
-                  )}
-                </li>
+                <button
+                  key={item}
+                  type="button"
+                  className={topic === item ? "topic-row is-active" : "topic-row"}
+                  aria-pressed={topic === item}
+                  onClick={() => setTopic(item)}
+                >
+                  <span className={item === "Все" ? "dot" : `dot dot-${item}`} aria-hidden="true" />
+                  {item}
+                  <b>{count}</b>
+                </button>
               );
             })}
-          </ul>
-        </div>
-        <div className="game-promo-toys" aria-hidden="true">
-          <span>🧸</span>
-          <span>🎈</span>
-          <span><Mole /></span>
-          <span>🧩</span>
-          <span>🔨</span>
-        </div>
+          </div>
+        </section>
+        <GamesPromo />
       </aside>
-
-      <div className="feed">
-        <h2>Лента</h2>
-        {posts.length > 0 ? (
-          posts.map((post) => (
-            <Post
-              key={post.id}
-              author={post.author}
-              title={post.title}
-              text={post.text}
-              id={post.id}
-            />
-          ))
-        ) : (
-          <p>Пока нет публикаций</p>
-        )}
-      </div>
-    </section>
+    </div>
   );
 }
 
