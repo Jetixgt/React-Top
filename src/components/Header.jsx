@@ -4,6 +4,8 @@ import { useTheme } from "../context/ThemeContext";
 
 const links = [
     { to: "/", label: "Главная" },
+    { to: "/game", label: "Игры", end: false },
+    { to: "/capsule", label: "Капсула", authOnly: true },
     { to: "/profile", label: "Профиль", authOnly: true },
     { to: "/settings", label: "Настройки", authOnly: true },
     { to: "/about", label: "О проекте" },
@@ -19,13 +21,13 @@ function Header() {
     return (
         <header className="header">
             <div className="header-top">
-                <div className="logo">
-                    <span className="logo-mark">S</span>
-                    <div>
-                        <h1>SOCIAL NETWORK</h1>
-                        <p>for communicate</p>
-                    </div>
-                </div>
+                <Link to="/" className="logo" aria-label="Движ, на главную">
+                    <span className="logo-mark" aria-hidden="true">Д</span>
+                    <span className="logo-text">
+                        <span className="logo-name">Движ</span>
+                        <span className="logo-tagline">соцсеть для своих</span>
+                    </span>
+                </Link>
                 <div className="header-actions">
                     {currentUser ? (
                         <>
@@ -48,7 +50,7 @@ function Header() {
                     <NavLink
                         key={link.to}
                         to={link.to}
-                        end
+                        end={link.end !== false}
                         className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}
                     >
                         {link.label}

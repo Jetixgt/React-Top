@@ -5,7 +5,12 @@ function Post({author, title, text, onDelete, id}) {
         <article className="post">
             <h2>{title}</h2>
             <p className="post-text">{text}</p>
-            <p className="post-author">Автор: {author}</p>
+            <p className="post-author">
+                <span className="post-author-mark" aria-hidden="true">
+                    {(author || "?").charAt(0).toUpperCase()}
+                </span>
+                {author}
+            </p>
 
             <Actions />
 

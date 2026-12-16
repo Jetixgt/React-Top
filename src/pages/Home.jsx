@@ -1,6 +1,14 @@
 // npm install react-router-dom
+import { Link } from "react-router-dom";
+import { Mole } from "../components/MoleSprites";
 import Post from "../components/Post";
 import { usePosts } from "../context/PostsContext";
+import { SCORE_KEYS, getLeaderboard, readBestScores } from "../utils/gameScores";
+
+const PROMO_GAMES = [
+  { to: "/game", title: "Поймай игрушку", scoreKey: SCORE_KEYS.toys },
+  { to: "/game/mole", title: "Ударь крота", scoreKey: SCORE_KEYS.mole },
+];
 
 function Home() {
   // const posts = [
@@ -26,9 +34,40 @@ function Home() {
   // ];
 
   const { posts } = usePosts();
+
   return (
     <section>
       <h1>Главная</h1>
+
+      <aside className="game-promo">
+        <div className="game-promo-text">
+          <h2>Мини-игры</h2>
+          <p>Лови падающие игрушки коробкой или бей кротов, пока не кончилось время.</p>
+          <ul className="game-promo-list">
+            {PROMO_GAMES.map((game) => {
+              const [leader] = getLeaderboard(readBestScores(game.scoreKey), 1);
+              return (
+                <li key={game.to}>
+                  <Link to={game.to} className="button-primary">{game.title}</Link>
+                  {leader && (
+                    <span className="game-promo-record">
+                      Рекорд <strong>{leader.score}</strong>, {leader.name}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <div className="game-promo-toys" aria-hidden="true">
+          <span>🧸</span>
+          <span>🎈</span>
+          <span><Mole /></span>
+          <span>🧩</span>
+          <span>🔨</span>
+        </div>
+      </aside>
+
       <div className="feed">
         <h2>Лента</h2>
         {posts.length > 0 ? (
